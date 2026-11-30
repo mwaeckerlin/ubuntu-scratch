@@ -64,13 +64,15 @@ Internally used system variables:
 
 ## Publishing on Docker Hub
 
-The image is built for `linux/amd64` and `linux/arm64`, tested and published on every push, on a weekly schedule on Monday at 03:17 and on a manual start, by the reusable workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch#publishing-on-docker-hub), which describes the setup. The repository needs the secret `DOCKERHUB_TOKEN`.
+The image is built for `linux/amd64` and `linux/arm64`, tested and published on every push to `master`, on a manual start, and in a check every hour at minute 17 that builds once a parent image or a download changed or the published image is a week old, by the reusable workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch#publishing-on-docker-hub), which describes the setup. The repository needs the secret `DOCKERHUB_TOKEN`.
 
 ## Build and Test
 
 ```bash
-$ npm run build
-$ npm test
+npm run build
+npm test
 ```
 
 `npm test` runs the docs contract (every feature in [FEATURES.md](FEATURES.md) has a test in [TESTS.md](TESTS.md)), the image contract (no shell, no busybox, no perl) and the config contract (users, groups, variables, the language build argument, and the package commands run on Ubuntu).
+
+The architecture is described in [ARCHITECTURE.md](ARCHITECTURE.md); `npm run build:doc` renders its diagrams with PlantUML.

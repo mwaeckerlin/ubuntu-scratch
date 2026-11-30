@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-11-30 **1.0.3**
+    - The architecture of the image is documented in `ARCHITECTURE.md`, with diagrams
+    - The README names the build times the workflow runs: every push, a manual start, and the hourly check
+
 - 2026-09-26 **1.0.2**
     - The build and publication run with read rights only, like every other image of the family
 
