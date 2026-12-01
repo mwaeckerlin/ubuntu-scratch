@@ -1,3 +1,6 @@
+- 2026-12-01 **1.0.6**
+    - A push cancels the running pipeline of an earlier commit of the same branch
+
 - 2026-12-01 **1.0.5**
     - Publication documentation includes the rebuild triggered by a missing version tag.
 
