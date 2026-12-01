@@ -1,30 +1,28 @@
-# Docker Scratch Image for Ubuntu with Definitions and Non Root User
+# Ubuntu runtime base
 
-Docker image from scratch with the basic definitions of an Ubuntu system:
- - a non root user to run your services
- - a non root user to build your services
- - some variables to be used
- - a nice command line prompt
+**Prepare a shell-free final image for software built on Ubuntu.**
+
+`mwaeckerlin/ubuntu-scratch` supplies the users, groups, home directories and environment variables shared by the mwaeckerlin image family. It starts from Docker's empty `scratch` image; the application, dynamic loader and required libraries come from the build stage.
 
 It is [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch) for software built on Ubuntu: the same users, groups and variables, with the package commands of `apt` instead of `apk`. Use it where the runtime artifacts need the glibc of Ubuntu and cannot run on Alpine's musl.
 
-Image size: ca. 11kB (may change)
+An earlier build was recorded at approximately 11kB. Image size varies between builds and architectures.
 
-## Production Runtime Base
+## Image authors
 
-This image is the **runtime base** of the Ubuntu branch of the mwaeckerlin image family: use it as the **final stage** of every multi-stage build whose build stages run on Ubuntu. It contains no shell, no package manager, no libraries and no tools at all, and it already switches to the unprivileged `${RUN_USER}`, so every derived image starts non-root and headless by default. The C library, the dynamic loader and every other library the service needs are copied from the build stage together with the service.
+Use this **runtime base** for the final stage of a multi-stage build on Ubuntu. It sets `USER` to `${RUN_USER}`, so derived images inherit the unprivileged user `somebody`. It contains no shell, package manager, libraries or tools. Copy the C library, dynamic loader and every required library from the build stage with the application.
 
-Do the actual building in a build image such as [mwaeckerlin/ubuntu-very-base](https://github.com/mwaeckerlin/ubuntu-very-base) — a **build-only** image that must never run in production — then copy only the required runtime artifacts into the final stage based on this image.
+Build the application in [mwaeckerlin/ubuntu-very-base](https://github.com/mwaeckerlin/ubuntu-very-base), which provides Ubuntu and its tools for build stages.
 
-## Compile Time Arguments
+### Build arguments
 
 - `lang` to set language, defaults to `en_US.UTF-8`
 
-## Environment Arguments
+### Environment variables
 
-The environment variables are intended to be used in derived images. They are not intended to be changed. Just use them instead of hard coding in your images.
+Derived images reference these variables to share the family's users and package commands. Keep their names and values consistent with the base image.
 
-### User Variables
+#### Runtime user
 
 Use these variables for user name, group and home:
 
@@ -39,7 +37,7 @@ If you need to share data on volumes between containers, and if you therefore mu
 
 The users have the ids of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch): `somebody` uid 100 gid 1000, `coder` uid 101 gid 1001, so a volume is shared between images of both families. The default user `ubuntu` of the Ubuntu image is removed.
 
-### Build Variables
+#### Build helpers
 
 Use these variables in `RUN` commands in your docker file. E.g. install package `gcc` (the GNU Compiler Collection) using: `RUN apt-get update && $PKG_INSTALL gcc`, or give the run user access to path `/target`: `RUN $ALLOW_USER /target`
 
@@ -60,13 +58,13 @@ Use these variables for user name, group and home at build time, use `$RUN_USER`
 Internally used system variables:
 
   - `LANG`: set to build argument `${lang}`, normally set to `en_US.UTF-8`; the image carries no locale data, so a glibc program falls back to the locale `C` unless its final stage copies `/usr/lib/locale/locale-archive` from a build stage that ran `locale-gen`
-  - `PS1`: set to a nice console prompt
+  - `PS1`: coloured shell prompt containing the user, container name, host and working directory; used by build images that add a shell
 
-## Publishing on Docker Hub
+### Publication
 
 The image is built for `linux/amd64` and `linux/arm64`, tested and published on every push to `master`, on a manual start, and in a check every hour at minute 17 that builds once a parent image or a download changed or the published image is a week old, by the reusable workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch#publishing-on-docker-hub), which describes the setup. The repository needs the secret `DOCKERHUB_TOKEN`.
 
-## Build and Test
+## Development
 
 ```bash
 npm run build

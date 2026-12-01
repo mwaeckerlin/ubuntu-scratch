@@ -1,4 +1,5 @@
-# Changelog
+- 2026-12-01 **1.0.4**
+    - Documentation explains the empty runtime base, required libraries, shared users and build helpers
 
 - 2026-11-30 **1.0.3**
     - The architecture of the image is documented in `ARCHITECTURE.md`, with diagrams

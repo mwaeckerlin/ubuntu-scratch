@@ -3,7 +3,7 @@
 - **Subject:** the runtime base image `mwaeckerlin/ubuntu-scratch`, as the repository builds and publishes it
 - **Audience:** developers who build an image on it, maintainers of the image family
 - **Basis:** `Dockerfile`, `docker-compose.yml`, `tests/`, `.github/workflows/docker.yml`, [FEATURES.md](FEATURES.md), [README.md](README.md)
-- **Date:** 2026-10-30
+- **Date:** 2026-12-01
 
 ## 1. Introduction and Goals
 
@@ -11,7 +11,7 @@
 
 ### 1.1 Requirements Overview
 
-The developer comes to ship a program built on the GNU C library in an image that starts unprivileged and [headless](#headless). The path, from [FEATURES.md](FEATURES.md):
+An image author copies the application, GNU C library, dynamic loader and required libraries into this unprivileged, [headless](#headless) runtime base. [FEATURES.md](FEATURES.md) lists the supported behaviour.
 
 ![User story](ubuntu-scratch-user-story.svg)
 
@@ -51,7 +51,7 @@ run --> [*]
 
 | Priority | Goal | Measure |
 | --- | --- | --- |
-| 1 | Security | Every derived image starts as `somebody` and finds no tool to continue with after a code execution. |
+| 1 | Security | The base image sets `USER somebody` and contains no shell, interpreter or package manager. |
 | 2 | Compatibility with `mwaeckerlin/scratch` | The same users, ids, shell and variables, so volumes are shared between images of both families. |
 | 3 | Minimal size | About 11kB; everything else comes from the [build stage](#build-stage) of the derived image. |
 
@@ -67,7 +67,7 @@ run --> [*]
 
 | Constraint | Source |
 | --- | --- |
-| The image is a runtime base and never a [build stage](#build-stage); the build-only counterpart is `mwaeckerlin/ubuntu-very-base`. | README, «Production Runtime Base» |
+| The image is a runtime base and never a [build stage](#build-stage); the build-only counterpart is `mwaeckerlin/ubuntu-very-base`. | README, "Image authors" |
 | The ids and the shell of the users are those of `mwaeckerlin/scratch`. | `Dockerfile`, README |
 | The users come from the tools of the [Linux distribution](#linux-distribution) in a stage of their own, because the image itself has none. | `Dockerfile` |
 | The build runs through `npm run build`, which calls `docker compose build`. | `package.json` |
@@ -219,7 +219,7 @@ deploy --> reg : join into all tags
 
 </details>
 
-`.github/workflows/docker.yml` calls the shared workflow `mwaeckerlin/scratch/.github/workflows/docker-image.yml@master` on every push to `master`, every hour at minute 17 and on a manual start; the hourly run builds only when a parent image or a download changed or the published image is a week old. A native runner per architecture runs `docker compose build`, `npm test` and `npm run deploy` under the architecture tag, and the job `deploy` joins both. With version 1.0.3 of `package.json` the image is published as `latest`, `<YYYYMMDD>`, `1.0.3` and `1.0.3-<YYYYMMDD>`. The token comes from the secret `DOCKERHUB_TOKEN`.
+`.github/workflows/docker.yml` calls the shared workflow `mwaeckerlin/scratch/.github/workflows/docker-image.yml@master` on pushes to `master`, every hour at minute 17 and on a manual start. The hourly run builds for changed sources, a missing version tag or an image at least seven days old. Each native architecture runner builds, tests and pushes the image; the `deploy` job joins both under `latest`, `<YYYYMMDD>`, `<version>` and `<version>-<YYYYMMDD>`. The version comes from `package.json`, and publication uses the secret `DOCKERHUB_TOKEN`.
 
 ## 8. Cross-cutting Concepts
 
