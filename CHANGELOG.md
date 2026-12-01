@@ -1,3 +1,6 @@
+- 2026-12-01 **1.0.8**
+    - Publication diagrams show the run-specific architecture tags and explain that these staging tags remain in the registry. Runtime tags keep their existing names.
+
 - 2026-12-01 **1.0.7**
     - A push never cancels a run that a person started by hand
 

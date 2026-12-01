@@ -197,6 +197,8 @@ The [container engine](#container-engine) starts the program of the derived imag
 
 ## 7. Deployment View
 
+Architecture tags include the GitHub run ID: `latest-run<run-id>-amd64` and `latest-run<run-id>-arm64`. Other image variants use the same pattern. These staging tags remain in the registry after publication; the published runtime tags keep their existing names.
+
 ![Build and publication](ubuntu-scratch-publish.svg)
 
 <details>
@@ -205,14 +207,14 @@ The [container engine](#container-engine) starts the program of the derived imag
 ```plantuml
 @startuml ubuntu-scratch-publish
 left to right direction
-node "[[#ci-service CI service]]" {
+node "CI service" [[#ci-service]] {
   node "runner amd64" as amd
   node "runner arm64" as arm
   node "job deploy" as deploy
 }
 node "[[#image-registry Image registry]]" as reg
-amd --> reg : push latest-amd64
-arm --> reg : push latest-arm64
+amd --> reg : push latest-run<run-id>-amd64
+arm --> reg : push latest-run<run-id>-arm64
 deploy --> reg : join into all tags
 @enduml
 ```
