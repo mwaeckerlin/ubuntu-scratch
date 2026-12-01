@@ -62,7 +62,7 @@ Internally used system variables:
 
 ### Publication
 
-The image is built for `linux/amd64` and `linux/arm64`, tested and published on every push to `master`, on a manual start, and in a check every hour at minute 17 that builds once a parent image or a download changed or the published image is a week old, by the reusable workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch#publishing-on-docker-hub), which describes the setup. The repository needs the secret `DOCKERHUB_TOKEN`.
+The shared workflow of [mwaeckerlin/scratch](https://github.com/mwaeckerlin/scratch#publishing-on-docker-hub) builds, tests and publishes the image for `linux/amd64` and `linux/arm64` on every push to `master` and on a manual start. Its hourly check at minute 17 also builds when a parent image or download changes, the published image is a week old, or the tag for the `package.json` version is missing. The repository needs the secret `DOCKERHUB_TOKEN`.
 
 ## Development
 

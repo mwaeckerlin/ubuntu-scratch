@@ -1,3 +1,6 @@
+- 2026-12-01 **1.0.5**
+    - Publication documentation includes the rebuild triggered by a missing version tag.
+
 - 2026-12-01 **1.0.4**
     - Documentation explains the empty runtime base, required libraries, shared users and build helpers
 
