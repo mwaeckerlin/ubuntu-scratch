@@ -71,6 +71,6 @@ npm run build
 npm test
 ```
 
-`npm test` runs the docs contract (every feature in [FEATURES.md](FEATURES.md) has a test in [TESTS.md](TESTS.md)), the image contract (no shell, no busybox, no perl) and the config contract (users, groups, variables, the language build argument, and the package commands run on Ubuntu).
+`npm test` does not build the image itself; it tests the image of the last `npm run build`. It runs the docs contract (every feature in [FEATURES.md](FEATURES.md) has a test in [TESTS.md](TESTS.md)), the pipeline contract (no npm script of the tests builds an image), the image contract (no shell, no busybox, no perl) and the config contract (users, groups, variables, the language build argument, and the package commands run on Ubuntu).
 
 The architecture is described in [ARCHITECTURE.md](ARCHITECTURE.md); `npm run build:doc` renders its diagrams with PlantUML.

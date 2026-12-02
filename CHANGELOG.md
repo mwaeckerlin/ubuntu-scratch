@@ -1,3 +1,6 @@
+- 2026-12-01 **1.0.9**
+    - `npm test` tests the image of the build and no longer builds it once more; the second build resolved the parent images again, and when one had been published in between, the pipeline built the whole image a second time
+
 - 2026-12-01 **1.0.8**
     - Publication diagrams show the run-specific architecture tags and explain that these staging tags remain in the registry. Runtime tags keep their existing names.
 
